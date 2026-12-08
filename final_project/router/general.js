@@ -102,5 +102,41 @@ const getAllBooksAsync = async () => {
   };
 
 
+// Task 11: Get book details by ISBN using async-await with Axios
+const getBookByISBNAsync = async (isbn) => {
+    try {
+      const response = await axios.get(`http://localhost:5000/isbn/${isbn}`);
+      console.log(response.data);
+      return response.data;
+    } catch (error) {
+      console.error("Error fetching book by ISBN:", error.message);
+    }
+  };
+  
+  // Task 12: Get book details by author using async-await with Axios
+  const getBooksByAuthorAsync = async (author) => {
+    try {
+      const response = await axios.get(`http://localhost:5000/author/${encodeURIComponent(author)}`);
+      console.log(response.data);
+      return response.data;
+    } catch (error) {
+      console.error("Error fetching books by author:", error.message);
+    }
+  };
+  
+  // Task 13: Get book details by title using async-await with Axios
+  const getBooksByTitleAsync = async (title) => {
+    try {
+      const response = await axios.get(`http://localhost:5000/title/${encodeURIComponent(title)}`);
+      console.log(response.data);
+      return response.data;
+    } catch (error) {
+      console.error("Error fetching books by title:", error.message);
+    }
+  };
+
   module.exports.general = public_users;
   module.exports.getAllBooksAsync = getAllBooksAsync;
+  module.exports.getBookByISBNAsync = getBookByISBNAsync;
+  module.exports.getBooksByAuthorAsync = getBooksByAuthorAsync;
+  module.exports.getBooksByTitleAsync = getBooksByTitleAsync;
